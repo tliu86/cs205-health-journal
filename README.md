@@ -8,6 +8,8 @@ Daily log records sleep, hydration, workouts, food energy, protein, and mood. In
 
 The loopback-only API stores one journal in `data/journal.sqlite`. Both development and preview run the SQLite API. Set `JOURNAL_DATA_DIR` to choose another database directory. The API validates writes and rejects updates based on stale revisions. This version is designed for one person on one computer.
 
+See the [app guide and verification checklist](APP-GUIDE.md) for tracker fields, chart calculations, storage behavior, and a repeatable test with expected results.
+
 ## AI usage
 
 Codex helped plan the project, implement the React interface and SQLite API, and check the build. The team should verify the behavior and update this section with its own testing and development experience before submission.

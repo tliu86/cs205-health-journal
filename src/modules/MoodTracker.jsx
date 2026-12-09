@@ -80,7 +80,7 @@ function MoodTracker() {
             : 'bg-gray-200 text-gray-500 cursor-not-allowed'
         }`}
       >
-        Save how I feel
+        Save How I Feel
       </button>
 
       {latestEntry && (

@@ -48,7 +48,7 @@ export function HealthDataProvider({children}) {
     addMoodEntry:e=>save({...data,moodEntries:[...data.moodEntries,e]}),
     deleteMoodEntry:id=>save({...data,moodEntries:data.moodEntries.filter(e=>e.id!==id)}),
     journal:data}}>
-    {error && <div role="alert" className="notice">{error} <button onClick={()=>location.reload()}>Reload journal</button></div>}
+    {error && <div role="alert" className="notice">{error} <button onClick={()=>location.reload()}>Reload Journal</button></div>}
     {data ? <fieldset disabled={busy}>{children}</fieldset> : <p>{error ? 'Journal unavailable.' : 'Opening journal…'}</p>}
   </Context.Provider>
 }
