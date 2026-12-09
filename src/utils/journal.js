@@ -5,6 +5,8 @@ export const metrics = {
   meal: { label: 'Meals', unit: 'kcal', field: 'Energy (kcal)', max: 20000 }
 }
 
+export const goalMetrics = { ...metrics, protein: { label: 'Protein', unit: 'g', max: 1000 } }
+
 export function dayKey(date = new Date()) {
   return [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-')
 }
@@ -29,10 +31,18 @@ export function validJournal(data) {
     typeof e.note === 'string' && e.note.length <= 160 &&
     (e.protein == null || (e.type === 'meal' && Number.isFinite(e.protein) && e.protein >= 0 && e.protein <= 1000))) &&
     data.goals && typeof data.goals === 'object' && !Array.isArray(data.goals) &&
-    Object.entries(data.goals).every(([k,v]) => Object.hasOwn(metrics,k) && finite(v,metrics[k].max))
+    Object.entries(data.goals).every(([k,v]) => Object.hasOwn(goalMetrics,k) && finite(v,goalMetrics[k].max))
 }
 export function dailyValues(journal, type) {
   const days = new Map()
+  if (type === 'protein') {
+    for (const meal of journal.logs) {
+      if (meal.type === 'meal' && meal.protein != null) {
+        days.set(meal.day, (days.get(meal.day) ?? 0) + meal.protein)
+      }
+    }
+    return days
+  }
   for (const e of type === 'mood' ? journal.moodEntries : journal.logs.filter(e => e.type === type)) {
     const key = type === 'mood' ? dayKey(new Date(e.timestamp)) : e.day
     const value = days.get(key) || { sum: 0, count: 0 }

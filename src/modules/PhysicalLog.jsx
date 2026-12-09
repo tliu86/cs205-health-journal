@@ -1,6 +1,6 @@
 import {useState} from 'react'
 import {useHealthData} from '../context/HealthDataContext'
-import {metrics,dayKey} from '../utils/journal'
+import {metrics,dayKey,dailyValues} from '../utils/journal'
 
 export default function PhysicalLog() {
   const {journal,save} = useHealthData()
@@ -31,6 +31,7 @@ export default function PhysicalLog() {
       {editing && <button type="button" onClick={()=>setEditing(null)}>Cancel Edit</button>}
     </form><small role="status">{message}</small>
     <h3>Entries for This Day</h3>
+    <p>Recorded protein: {dailyValues(journal,'protein').get(day) ?? '—'} g</p>
     {!journal.logs.some(e=>e.day===day) && <p>No physical health entries for this date.</p>}
     {journal.logs.filter(e=>e.day===day).map(e=><div className="entry" key={e.id}><span>{metrics[e.type].label} · {e.amount} {metrics[e.type].unit} {e.note} {e.protein!=null && '· '+e.protein+' g protein'}</span>
     <button onClick={()=>{setEditing(e);setType(e.type);setMessage('')}}>Edit</button>

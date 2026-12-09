@@ -10,6 +10,12 @@ The loopback-only API stores one journal in `data/journal.sqlite`. Both developm
 
 See the [app guide and verification checklist](APP-GUIDE.md) for tracker fields, chart calculations, storage behavior, and a repeatable test with expected results.
 
+## Automated tests
+
+From the project folder, run `npm test` after installing dependencies. The browser tests use installed Microsoft Edge on Windows. On macOS or Linux, run `npx playwright install chromium` once. Each integration or browser test starts its own server and uses a temporary SQLite database that is removed after the test. You can leave your usual journal running.
+
+The [calculation tests](tests/journal.spec.js) check aggregation, input validation, and streak boundaries. The [API test](tests/api.spec.js) checks failed writes and persistence across a restart. The [browser tests](tests/workflows.spec.js) exercise the logging, analytics, history, goals, and backup screens, including recovery from conflicting edits. Run `npm test -- --repeat-each=2` to repeat the suite.
+
 ## AI usage
 
 Codex helped plan the project, implement the React interface and SQLite API, and check the build. The team should verify the behavior and update this section with its own testing and development experience before submission.
