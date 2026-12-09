@@ -18,7 +18,7 @@ function MoodTracker() {
     setSelectedMood(mood)
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!selectedMood) return
 
     const now = new Date()
@@ -31,7 +31,7 @@ function MoodTracker() {
       time: now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
     }
 
-    addMoodEntry(newEntry)
+    if (!await addMoodEntry(newEntry)) return
     setSelectedMood(null)
   }
 
@@ -136,4 +136,5 @@ function MoodTracker() {
 }
 
 export default MoodTracker
+
 

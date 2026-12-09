@@ -1,3 +1,17 @@
+# Health journal
+
+Run with Node.js 24 and npm. Install dependencies with `npm ci`, then run `npm run dev` and open the local URL printed by Vite. For a production-build preview, run `npm run build` and `npm run preview`.
+
+Daily log records sleep, hydration, workouts, food energy, protein, and mood. Insights shows monthly and yearly trends, daily goals, streaks, and a mood calendar. Open Data to export or restore a JSON backup.
+
+The loopback-only API stores one journal in `data/journal.sqlite`. Both development and preview run the SQLite API. Set `JOURNAL_DATA_DIR` to choose another database directory. The API validates writes and rejects updates based on stale revisions. This version is designed for one person on one computer.
+
+## AI usage
+
+Codex helped plan the project, implement the React interface and SQLite API, and check the build. The team should verify the behavior and update this section with its own testing and development experience before submission.
+
+## Original course brief
+
 # CS205 Final Project (Fall 2026): AI-Assisted Feature Development
 
 ## Overview
@@ -272,3 +286,4 @@ A major part of this project is learning to use AI coding agents effectively. Th
 ## License
 
 This project is for educational purposes as part of UCR CS205 (Fall 2026).
+
