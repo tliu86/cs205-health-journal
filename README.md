@@ -1,4 +1,4 @@
-# Health journal
+# Health Journal
 
 CS205 Final Project · cs205-health-journal
 
@@ -10,7 +10,7 @@ The loopback-only API stores one journal in `data/journal.sqlite`. Both developm
 
 ## AI usage
 
-Codex helped plan the project, implement the React interface and SQLite API, and check the build. The team should verify the behavior and update this section with its own testing and development experience before submission.
+I, Timothy Liu, devised the core planning of the project of what features to include. Codex implemented the React interface and SQLite API. I later reviewed and made adjustments to the code as needed. 
 
 ## Original course brief
 
