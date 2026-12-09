@@ -1,5 +1,7 @@
 # Health journal
 
+CS205 Final Project · cs205-health-journal
+
 Run with Node.js 24 and npm. Install dependencies with `npm ci`, then run `npm run dev` and open the local URL printed by Vite. For a production-build preview, run `npm run build` and `npm run preview`.
 
 Daily log records sleep, hydration, workouts, food energy, protein, and mood. Insights shows monthly and yearly trends, daily goals, streaks, and a mood calendar. Open Data to export or restore a JSON backup.
